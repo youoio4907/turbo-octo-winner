@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>단기 매매 (매매사업자)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="spreadsheet-container">
+        <table>
+            <!--<thead>
+                <tr>
+                    <th class="cell-A">A</th>
+                    <th class="cell-B">B</th>
+                    <th class="cell-C">C</th>
+                </tr>
+            </thead>
+        -->
+            <tbody>
+                <tr>
+                    <td colspan="2" class="cell-merged header-title">단기 매매 (매매사업자)</td>
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A"></td>
+                    <td class="cell-B"></td>
+    
+                </tr>
+                <tr class="section-header">
+                    
+                    <td class="cell-A left-align border-bottom">분류</td>
+                    <td class="cell-B left-align border-bottom">금액</td>
+                </tr>
+                <tr class = "green-bg">
+                    
+                    <td class="cell-A left-align">감정가</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="appraisalValue" value="262,000,000" onchange="calculate()"></td>
+                </tr>
+                <tr class = "green-bg">
+                    
+                    <td class="cell-A left-align">매수가(낙찰가)</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="purchasePrice" value="230,000,000" onchange="calculate()"></td>
+                
+                </tr>
+                <tr class = "green-bg">
+                    
+                    <td class="cell-A left-align">매도가</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="salePrice" value="260,000,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A"></td>
+                    <td class="cell-B"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">취등록</td>
+                    <td class="cell-B" id="acquisitionTax">123</td>
+                    <!--<td class="cell-C" id="acquisitionTaxRatio">1.10%</td>-->
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">법무비</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="legalFee" value="700,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">중개비 + 회계</td>
+                    <td class="cell-B" id="brokerageFee">340,000</td>
+                    <!--<td class="cell-C" id="brokerageFeeRatio">0.40%</td>-->
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">유지관리비</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="maintenanceFee" value="2,530,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">도배 입주청소</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="cleaningFee" value="2,530,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">미납관리비</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="unpaidManagementFee" value="2,530,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">이자 (6개월)</td>
+                    <td class="cell-B" id="interest">2,842,300</td>
+                    <!--<td class="cell-C" id="interestRatio">4.30%</td>-->
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">대출중도상환</td>
+                    <td class="cell-B" id="loanRepayment">264,400</td>
+                    <!--<td class="cell-C" id="loanRepaymentRatio">0.20%</td>-->
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">명도비</td>
+                    <td class="cell-B input-cell yellow-bg"><input type="text" id="evictionFee" value="2,530,000" onchange="calculate()"></td>
+                    
+                </tr>
+                <tr class="total-row">
+                    
+                    <td class="cell-A left-align">비용합계</td>
+                    <td class="cell-B" id="totalExpenses">14,576,700</td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A"></td>
+                    <td class="cell-B"></td>
+                    
+                </tr>
+                <tr class="pink-bg">
+                    
+                    <td class="cell-A left-align">시세차액</td>
+                    <td class="cell-B" id="marketDifference">30,000,000</td>
+                    
+                </tr>
+                <tr class="pink-bg">
+                    
+                    <td class="cell-A left-align">비용공제</td>
+                    <td class="cell-B" id="expenseDeduction">12,576,700</td>
+                    
+                </tr>
+                <tr class="pink-bg">
+                    
+                    <td class="cell-A left-align">과세표준</td>
+                    <td class="cell-B" id="taxBase">17,423,300</td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">소득세(양도세)</td>
+                    <td class="cell-B" id="incomeTax">1,353,495</td>
+                    <!--<td class="cell-C">15.00%</td>-->
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A left-align">지방세</td>
+                    <td class="cell-B" id="localTax">135,350</td>
+                    
+                </tr>
+                <tr class="pink-bg">
+                    
+                    <td class="cell-A left-align">총비용</td>
+                    <td class="cell-B" id="totalOverallExpenses">16,065,545</td>
+                    
+                </tr>
+                <tr class="total-row orange-bg">
+                    
+                    <td class="cell-A left-align">순수익</td>
+                    <td class="cell-B" id="netProfit">13,934,456</td>
+                    
+                </tr>
+                <tr>
+                    
+                    <td class="cell-A"></td>
+                    <td class="cell-B"></td>
+                    
+                </tr>
+                <tr class = "gray-bg">
+                    
+                    <td class="cell-A left-align">경락자금대출</td>
+                    <td class="cell-B" id="auctionLoan">132,200,000</td>
+                    <!--<td class="cell-C">60.00%</td>-->
+                </tr>
+                <tr class = "gray-bg">
+                    
+                    <td class="cell-A left-align">입찰보증금 + 전금</td>
+                    <td class="cell-B" id="bidDeposit">132,200,000</td>
+                    
+                </tr>
+                <tr class= "gray-bg">
+                    
+                    <td class="cell-A left-align">투자소계</td>
+                    <td class="cell-B" id="totalInvestment">230,000,000</td>
+                    
+                </tr>
+                <tr class="total-row green-bg">
+                    
+                    <td class="cell-A left-align">현금 투입</td>
+                    <td class="cell-B" id="cashInput">112,376,700</td>
+                    
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
